@@ -13,10 +13,10 @@ namespace NobuBlog.Core.Domain.Content
         public Guid Id { get; set; }
 
         [MaxLength(250)]
-        public string Name { set; get; }
+        public string Name { set; get; } = null!;
 
         [Column(TypeName = "varchar(250)")]
-        public string Slug { set; get; }
+        public string Slug { set; get; } = null!;
 
         public Guid? ParentId { set; get; }
         public bool IsActive { set; get; }

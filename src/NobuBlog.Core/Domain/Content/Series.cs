@@ -15,13 +15,13 @@ namespace NobuBlog.Core.Domain.Content
 
         [MaxLength(250)]
         [Required]
-        public string Name { get; set; }
+        public string Name { get; set; } = null!;
 
         [MaxLength(250)]
         public string? Description { get; set; }
 
         [Column(TypeName = "varchar(250)")]
-        public  string Slug { get; set; }
+        public string Slug { get; set; } = null!;
 
         public bool IsActive { get; set; }
         public int SortOrder { get; set; }

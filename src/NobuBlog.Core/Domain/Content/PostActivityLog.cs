@@ -23,6 +23,6 @@ namespace NobuBlog.Core.Domain.Content
         public Guid UserId { get; set; }
 
         [MaxLength(250)]
-        public string UserName { get; set; }
+        public string UserName { get; set; } = null!;
     }
 }
