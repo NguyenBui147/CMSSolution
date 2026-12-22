@@ -8,7 +8,9 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.OpenApi.Models;
 using NobuBlog.Core.Domain.Identity;
+using NobuBlog.Core.SeedWorks;
 using NobuBlog.Data;
+using NobuBlog.Data.SeedWorks;
 
 namespace NobuBlog.Api
 {
@@ -44,6 +46,9 @@ namespace NobuBlog.Api
                 })
                 .AddEntityFrameworkStores<NobuBlogContext>()
                 .AddDefaultTokenProviders();
+
+            services.AddScoped(typeof(IRepository<,>), typeof(RepositoryBase<,>));
+            services.AddScoped<IUnitOfWork, UnitOfWork>();
 
             services.AddControllers();
             services.AddSwaggerGen(c =>
