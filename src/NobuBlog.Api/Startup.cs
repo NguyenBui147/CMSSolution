@@ -2,15 +2,12 @@ using System;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.OpenApi.Models;
 using NobuBlog.Core.Domain.Identity;
-using NobuBlog.Core.SeedWorks;
 using NobuBlog.Data;
-using NobuBlog.Data.SeedWorks;
 
 namespace NobuBlog.Api
 {
@@ -25,8 +22,9 @@ namespace NobuBlog.Api
 
         public void ConfigureServices(IServiceCollection services)
         {
-            services.AddDbContext<NobuBlogContext>(options =>
-                options.UseSqlServer(Configuration.GetConnectionString("DefaultConnection")));
+            // services.AddDbContext<NobuBlogContext>(options =>
+            //     options.UseSqlServer(Configuration.GetConnectionString("DefaultConnection")));
+            services.AddDataLayer(Configuration.GetConnectionString("DefaultConnection"));
 
             services.AddIdentity<AppUser, AppRole>(options =>
                 {
@@ -47,8 +45,23 @@ namespace NobuBlog.Api
                 .AddEntityFrameworkStores<NobuBlogContext>()
                 .AddDefaultTokenProviders();
 
-            services.AddScoped(typeof(IRepository<,>), typeof(RepositoryBase<,>));
-            services.AddScoped<IUnitOfWork, UnitOfWork>();
+            // services.AddScoped(typeof(IRepository<,>), typeof(RepositoryBase<,>));
+            // services.AddScoped<IUnitOfWork, UnitOfWork>();
+            // services.AddScoped<IPostRepository, PostRepository>();
+            //
+            // var repositoryTypes = typeof(PostRepository).Assembly.GetTypes()
+            //     .Where(x => x.IsClass && !x.IsAbstract && !x.IsGenericType
+            //         && x.GetInterfaces().Any(i => i.IsGenericType && i.GetGenericTypeDefinition() == typeof(IRepository<,>)));
+            //
+            // foreach (var service in repositoryTypes)
+            // {
+            //     var allInterfaces = service.GetInterfaces();
+            //     var directInterface = allInterfaces.Except(allInterfaces.SelectMany(t => t.GetInterfaces())).FirstOrDefault();
+            //     if (directInterface != null)
+            //     {
+            //         services.Add(new ServiceDescriptor(directInterface, service, ServiceLifetime.Scoped));
+            //     }
+            // }
 
             services.AddControllers();
             services.AddSwaggerGen(c =>
